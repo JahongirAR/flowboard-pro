@@ -167,7 +167,7 @@ function WorkspaceApp() {
   })();
 
   return (
-    <div className="h-screen flex overflow-hidden bg-[var(--bg-app)]">
+    <div className="h-screen flex overflow-hidden">
       <Sidebar
         activeRoute={route}
         activeProjectId={activeProject?.id ?? null}

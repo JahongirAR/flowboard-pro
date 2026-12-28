@@ -11,7 +11,7 @@ interface TaskListViewProps {
 
 export function TaskListView({ tasks, onSelectTask }: TaskListViewProps) {
   return (
-    <div className="bg-surface border border-border-subtle rounded-2xl overflow-hidden">
+    <div className="glass-panel border border-border-subtle rounded-2xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead className="bg-surface-elevated/80 border-b border-border-subtle text-[11px] uppercase tracking-wider text-ink-muted">

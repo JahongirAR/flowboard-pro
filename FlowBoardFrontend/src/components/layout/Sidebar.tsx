@@ -63,7 +63,7 @@ export function Sidebar({
       )}
       <aside
         className={cn(
-          'fixed lg:static inset-y-0 left-0 z-40 w-64 bg-surface/90 backdrop-blur-xl border-r border-border-subtle flex flex-col shrink-0 transition-transform duration-200',
+          'glass-panel fixed lg:static inset-y-0 left-0 z-40 w-64 border-r border-border-subtle flex flex-col shrink-0 transition-transform duration-200',
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         )}
       >
@@ -190,7 +190,7 @@ export function Sidebar({
           </button>
 
           {user && (
-            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-surface-elevated border border-border-subtle">
+            <div className="glass-panel flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-border-subtle">
               <Avatar name={user.name} color={user.avatarColor} size="md" />
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-semibold text-ink-primary truncate">{user.name}</div>

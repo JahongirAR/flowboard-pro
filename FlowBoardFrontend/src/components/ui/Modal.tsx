@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children }:
       />
       <div
         className={cn(
-          'relative w-full bg-surface border border-border-strong rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden',
+          'glass-panel relative w-full border border-border-strong rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden',
           size === 'md' && 'max-w-lg',
           size === 'lg' && 'max-w-2xl',
           size === 'xl' && 'max-w-4xl',

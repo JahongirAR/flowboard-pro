@@ -24,7 +24,7 @@ export function TaskCard({ task, onClick, onDragStart }: TaskCardProps) {
       onDragStart={(e) => onDragStart(e, task.id)}
       onClick={() => onClick(task)}
       className={cn(
-        'group relative overflow-hidden bg-surface border border-border-subtle hover:border-violet-500/50 rounded-2xl p-3.5 cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-glow active:scale-[0.98]',
+        'glass-panel group relative overflow-hidden border border-border-subtle hover:border-violet-500/50 rounded-2xl p-3.5 cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:shadow-glow active:scale-[0.98]',
       )}
     >
       {/* Subtle left priority accent bar */}

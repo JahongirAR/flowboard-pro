@@ -12,7 +12,7 @@ export function TeamPage({ users }: { users: User[] }) {
           return (
             <div
               key={u.id}
-              className="bg-surface border border-border-subtle rounded-2xl p-5 space-y-4 hover:border-border-strong transition-colors"
+              className="glass-panel border border-border-subtle rounded-2xl p-5 space-y-4 hover:border-border-strong transition-colors"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">

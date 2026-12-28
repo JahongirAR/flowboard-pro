@@ -19,7 +19,7 @@ export function Topbar({
   actions,
 }: TopbarProps) {
   return (
-    <header className="h-16 px-4 lg:px-6 border-b border-border-subtle bg-surface/75 backdrop-blur-xl flex items-center justify-between gap-4 shrink-0">
+    <header className="glass-panel h-16 px-4 lg:px-6 border-b border-border-subtle flex items-center justify-between gap-4 shrink-0">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobileMenu}

@@ -71,7 +71,7 @@ export function ProjectBoardPage({
           sprints={projectSprints}
         />
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-surface border border-border-subtle">
+        <div className="glass-panel flex items-center gap-1 p-1 rounded-xl border border-border-subtle">
           <button
             onClick={() => setView('board')}
             className={cn(

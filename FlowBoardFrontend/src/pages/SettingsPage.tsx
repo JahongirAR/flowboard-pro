@@ -66,7 +66,7 @@ export function SettingsPage() {
       {/* Profile */}
       <form
         onSubmit={handleSaveProfile}
-        className="bg-surface border border-border-subtle rounded-2xl p-6 space-y-5"
+        className="glass-panel border border-border-subtle rounded-2xl p-6 space-y-5"
       >
         <div className="flex items-center gap-3">
           <UserIcon className="w-4 h-4 text-indigo-400" />
@@ -119,7 +119,7 @@ export function SettingsPage() {
       </form>
 
       {/* Appearance */}
-      <div className="bg-surface border border-border-subtle rounded-2xl p-6 space-y-4">
+      <div className="glass-panel border border-border-subtle rounded-2xl p-6 space-y-4">
         <h3 className="text-sm font-semibold text-ink-primary">Appearance</h3>
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -152,7 +152,7 @@ export function SettingsPage() {
       {/* Password */}
       <form
         onSubmit={handleChangePassword}
-        className="bg-surface border border-border-subtle rounded-2xl p-6 space-y-4"
+        className="glass-panel border border-border-subtle rounded-2xl p-6 space-y-4"
       >
         <div className="flex items-center gap-2">
           <KeyRound className="w-4 h-4 text-amber-400" />
@@ -185,7 +185,7 @@ export function SettingsPage() {
       </form>
 
       {/* Export */}
-      <div className="bg-surface border border-border-subtle rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="glass-panel border border-border-subtle rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-semibold text-ink-primary">Export Workspace Data</h3>
           <p className="text-xs text-ink-muted mt-0.5">

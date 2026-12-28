@@ -110,7 +110,7 @@ export function SprintsPage({ projects, sprints, tasks, onRefresh, onSelectTask 
           const badge = SPRINT_STATUS_META[s.status];
 
           return (
-            <div key={s.id} className="bg-surface border border-border-subtle rounded-2xl overflow-hidden">
+            <div key={s.id} className="glass-panel border border-border-subtle rounded-2xl overflow-hidden">
               <div className="p-5 flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -201,7 +201,7 @@ export function SprintsPage({ projects, sprints, tasks, onRefresh, onSelectTask 
       </div>
 
       {/* Unassigned Backlog */}
-      <div className="bg-surface border border-border-subtle rounded-2xl overflow-hidden">
+      <div className="glass-panel border border-border-subtle rounded-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-border-subtle flex items-center gap-2">
           <Layers className="w-4 h-4 text-slate-400" />
           <h3 className="text-sm font-semibold text-ink-primary">

@@ -51,7 +51,7 @@ export function KanbanColumn({
       onDragLeave={() => setDragOver(false)}
       onDrop={handleDrop}
       className={cn(
-        'w-72 shrink-0 flex flex-col rounded-2xl bg-surface-elevated/65 backdrop-blur-md border overflow-hidden transition-all max-h-full',
+        'glass-panel w-72 shrink-0 flex flex-col rounded-2xl border overflow-hidden transition-all max-h-full',
         dragOver
           ? 'border-violet-500 ring-2 ring-violet-500/25 bg-violet-500/8 shadow-glow'
           : 'border-border-subtle',

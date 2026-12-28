@@ -63,7 +63,7 @@ export function CommandPalette({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] p-4">
       <div className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-xl bg-surface border border-border-strong rounded-2xl shadow-2xl overflow-hidden">
+      <div className="glass-panel relative w-full max-w-xl border border-border-strong rounded-2xl shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border-subtle">
           <Search className="w-4 h-4 text-ink-muted shrink-0" />
           <input
