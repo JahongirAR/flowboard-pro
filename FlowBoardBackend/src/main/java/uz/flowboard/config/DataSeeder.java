@@ -1,6 +1,7 @@
 package uz.flowboard.config;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import uz.flowboard.model.*;
 import uz.flowboard.repository.*;
@@ -15,6 +16,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Component
+@ConditionalOnProperty(prefix = "flowboard.demo-data", name = "enabled", havingValue = "true")
 public class DataSeeder implements CommandLineRunner {
     private final UserRepository userRepo;
     private final ProjectRepository projectRepo;

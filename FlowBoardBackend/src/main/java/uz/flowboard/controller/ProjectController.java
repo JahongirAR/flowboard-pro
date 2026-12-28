@@ -16,6 +16,7 @@ import uz.flowboard.repository.ProjectRepository;
 import uz.flowboard.repository.TaskRepository;
 import uz.flowboard.repository.UserRepository;
 import uz.flowboard.service.AuthService;
+import uz.flowboard.service.ResourceAuthorizationService;
 import uz.flowboard.service.TaskService;
 
 import java.time.Instant;
@@ -29,13 +30,16 @@ public class ProjectController {
     private final TaskRepository taskRepo;
     private final UserRepository userRepo;
     private final TaskService taskService;
+    private final ResourceAuthorizationService authorizationService;
 
     public ProjectController(ProjectRepository projectRepo, TaskRepository taskRepo,
-                             UserRepository userRepo, TaskService taskService) {
+                             UserRepository userRepo, TaskService taskService,
+                             ResourceAuthorizationService authorizationService) {
         this.projectRepo = projectRepo;
         this.taskRepo = taskRepo;
         this.userRepo = userRepo;
         this.taskService = taskService;
+        this.authorizationService = authorizationService;
     }
 
     public record CreateProjectReq(
@@ -111,9 +115,12 @@ public class ProjectController {
     }
 
     @PatchMapping("/{id}")
-    public Map<String, Object> update(@PathVariable String id, @RequestBody UpdateProjectReq body) {
+    public Map<String, Object> update(@PathVariable String id, @RequestBody UpdateProjectReq body,
+                                      HttpServletRequest req) {
+        AuthService.AuthClaims claims = (AuthService.AuthClaims) req.getAttribute(SecurityFilter.ATTR_USER);
         Project p = projectRepo.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Project not found"));
+        authorizationService.requireProjectManager(p, claims);
         if (body.name() != null && !body.name().isBlank()) p.setName(body.name().trim());
         if (body.description() != null) p.setDescription(body.description().trim());
         if (body.color() != null && body.color().matches("^#[0-9a-fA-F]{6}$")) p.setColor(body.color());
@@ -123,10 +130,11 @@ public class ProjectController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, Object> delete(@PathVariable String id) {
-        if (!projectRepo.existsById(id)) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "Project not found");
-        }
+    public Map<String, Object> delete(@PathVariable String id, HttpServletRequest req) {
+        AuthService.AuthClaims claims = (AuthService.AuthClaims) req.getAttribute(SecurityFilter.ATTR_USER);
+        Project project = projectRepo.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Project not found"));
+        authorizationService.requireProjectManager(project, claims);
         List<Task> tasks = taskRepo.findByProjectId(id);
         taskRepo.deleteAll(tasks);
         projectRepo.deleteById(id);

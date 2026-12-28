@@ -179,6 +179,10 @@ export function TaskModal({
   };
 
   const completedSubtasks = subtasks.filter((s) => s.completed).length;
+  const taskProject = task ? projects.find((project) => project.id === task.projectId) : undefined;
+  const canDeleteTask =
+    task &&
+    (user?.role === 'admin' || task.reporterId === user?.id || taskProject?.ownerId === user?.id);
 
   return (
     <Modal
@@ -480,7 +484,7 @@ export function TaskModal({
           </div>
 
           <div className="pt-4 border-t border-border-subtle flex items-center justify-between gap-2">
-            {task ? (
+            {canDeleteTask ? (
               <Button type="button" variant="danger" size="sm" onClick={handleDelete}>
                 <Trash2 className="w-3.5 h-3.5" />
                 Delete

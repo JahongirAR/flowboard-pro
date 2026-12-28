@@ -15,11 +15,12 @@ import { useToast } from '../context/ToastContext';
 export function LoginPage() {
   const { login, register } = useAuth();
   const { toast } = useToast();
+  const demoAccessEnabled = import.meta.env.DEV;
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
-  const [email, setEmail] = useState('demo@flowboard.dev');
-  const [password, setPassword] = useState('Demo1234!');
+  const [email, setEmail] = useState(demoAccessEnabled ? 'demo@flowboard.dev' : '');
+  const [password, setPassword] = useState(demoAccessEnabled ? 'Demo1234!' : '');
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -213,7 +214,7 @@ export function LoginPage() {
             </Button>
           </form>
 
-          {mode === 'login' && (
+          {mode === 'login' && demoAccessEnabled && (
             <div className="p-4 rounded-2xl bg-gradient-to-r from-violet-500/12 via-indigo-500/10 to-cyan-500/12 border border-violet-500/25 flex items-center justify-between gap-3">
               <div className="text-xs">
                 <div className="font-bold text-violet-600 dark:text-violet-300">
@@ -239,8 +240,8 @@ export function LoginPage() {
                   setEmail('');
                   setPassword('');
                 } else {
-                  setEmail('demo@flowboard.dev');
-                  setPassword('Demo1234!');
+                  setEmail(demoAccessEnabled ? 'demo@flowboard.dev' : '');
+                  setPassword(demoAccessEnabled ? 'Demo1234!' : '');
                 }
               }}
               className="font-bold text-violet-500 hover:text-cyan-400 transition-colors"

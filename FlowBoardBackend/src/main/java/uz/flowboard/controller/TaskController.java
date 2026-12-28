@@ -12,6 +12,7 @@ import uz.flowboard.repository.CommentRepository;
 import uz.flowboard.repository.ProjectRepository;
 import uz.flowboard.repository.TaskRepository;
 import uz.flowboard.service.AuthService;
+import uz.flowboard.service.ResourceAuthorizationService;
 import uz.flowboard.service.TaskService;
 
 import java.time.Instant;
@@ -32,13 +33,16 @@ public class TaskController {
     private final ProjectRepository projectRepo;
     private final CommentRepository commentRepo;
     private final TaskService taskService;
+    private final ResourceAuthorizationService authorizationService;
 
     public TaskController(TaskRepository taskRepo, ProjectRepository projectRepo,
-                          CommentRepository commentRepo, TaskService taskService) {
+                          CommentRepository commentRepo, TaskService taskService,
+                          ResourceAuthorizationService authorizationService) {
         this.taskRepo = taskRepo;
         this.projectRepo = projectRepo;
         this.commentRepo = commentRepo;
         this.taskService = taskService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
@@ -182,6 +186,9 @@ public class TaskController {
         AuthService.AuthClaims claims = (AuthService.AuthClaims) req.getAttribute(SecurityFilter.ATTR_USER);
         Task t = taskRepo.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Task not found"));
+        Project project = projectRepo.findById(t.getProjectId())
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Project not found"));
+        authorizationService.requireTaskDeletion(t, project, claims);
         commentRepo.deleteAll(commentRepo.findByTaskIdOrderByCreatedAtAsc(id));
         taskRepo.deleteById(id);
         taskService.logActivity(t.getProjectId(), null, claims.userId(), "deleted", "task", t.getKey(), "Deleted \"" + t.getTitle() + "\"");

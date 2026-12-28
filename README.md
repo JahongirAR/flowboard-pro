@@ -34,10 +34,18 @@ Frontend va backend o‘z manifesti hamda ishga tushirish sozlamalariga ega; roo
 ### 1. Start the Java Backend (`FlowBoardBackend/`)
 ```powershell
 cd FlowBoardBackend
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 32
+$rng.GetBytes($bytes)
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+$rng.Dispose()
+$env:FLOWBOARD_DEMO_DATA_ENABLED = "true"
 mvn spring-boot:run
 ```
 - **API Health:** http://localhost:8080/api/health
-- **H2 DB Console:** http://localhost:8080/h2-console (`jdbc:h2:file:./data/flowboard`, user: `sa`, password: empty)
+- Demo users and sample data are seeded only when `FLOWBOARD_DEMO_DATA_ENABLED=true` and the database is empty. The demo account is `demo@flowboard.dev` / `Demo1234!`; never enable demo data for a public deployment.
+- `JWT_SECRET` is required and must contain at least 32 bytes. The command generates a key for this shell; reuse that same value in later shells if you need existing sessions to remain valid.
+- The H2 console is disabled by default. Set `H2_CONSOLE_ENABLED=true` only for local debugging; do not expose it on a public or shared network.
 
 ### 2. Start the React Frontend (`FlowBoardFrontend/`)
 Open a second terminal:
@@ -47,7 +55,7 @@ npm install
 npm run dev
 ```
 - **Web App:** http://localhost:5173
-- **Demo Account:** `demo@flowboard.dev` / `Demo1234!`
+- **Local demo account (development only, when seeding is enabled):** `demo@flowboard.dev` / `Demo1234!`
 
 ## Testing & Production Builds
 
@@ -69,4 +77,5 @@ npm run build
 - **Full Kanban & Sprint Workflow** — Drag-and-drop across 5 columns with WIP limits, optimistic UI updates, list view, multi-facet filters, and sprint lifecycle controls.
 - **Command Palette (`Ctrl+K`)** — Instant keyboard search across projects, tasks, labels, and quick actions.
 - **Secure Java Auth** — Salted `PBKDF2WithHmacSHA256` password hashing and stateless HMAC-SHA256 JWT tokens.
-- **Automatic Demo Seeding** — Seeds 4 users, 3 projects, 4 sprints, 26 tasks, comments, and activity logs on first launch.
+- **Ownership-aware destructive actions** — Only project owners/admins can update or delete projects and sprints; task reporters, project owners, and admins can delete tasks.
+- **Opt-in Demo Seeding** — Can seed 4 users, 3 projects, 4 sprints, 26 tasks, comments, and activity logs into an empty development database.

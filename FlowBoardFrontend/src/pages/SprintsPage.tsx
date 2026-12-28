@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Calendar, CheckCircle2, Layers, Play, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api/client';
 import { useToast } from '../context/ToastContext';
+import { useAuth } from '../context/AuthContext';
 import type { Project, Sprint, SprintStatus, Task } from '../types';
 import { SPRINT_STATUS_META } from '../utils/constants';
 import { cn, formatShortDate } from '../utils/format';
@@ -19,6 +20,7 @@ interface SprintsPageProps {
 
 export function SprintsPage({ projects, sprints, tasks, onRefresh, onSelectTask }: SprintsPageProps) {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState('');
@@ -103,6 +105,7 @@ export function SprintsPage({ projects, sprints, tasks, onRefresh, onSelectTask 
         {filteredSprints.map((s) => {
           const sprintTasks = tasks.filter((t) => t.sprintId === s.id);
           const proj = projects.find((p) => p.id === s.projectId);
+          const canManageSprint = user?.role === 'admin' || proj?.ownerId === user?.id;
           const pct = s.taskCount > 0 ? Math.round((s.completedCount / s.taskCount) * 100) : 0;
           const badge = SPRINT_STATUS_META[s.status];
 
@@ -140,25 +143,27 @@ export function SprintsPage({ projects, sprints, tasks, onRefresh, onSelectTask 
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {s.status === 'planned' && (
+                  {canManageSprint && s.status === 'planned' && (
                     <Button variant="secondary" size="sm" onClick={() => updateStatus(s, 'active')}>
                       <Play className="w-3.5 h-3.5 text-emerald-400" />
                       Start Sprint
                     </Button>
                   )}
-                  {s.status === 'active' && (
+                  {canManageSprint && s.status === 'active' && (
                     <Button variant="secondary" size="sm" onClick={() => updateStatus(s, 'completed')}>
                       <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
                       Complete
                     </Button>
                   )}
-                  <button
-                    onClick={() => handleDelete(s)}
-                    className="p-2 rounded-lg text-ink-muted hover:text-rose-400 hover:bg-rose-500/10"
-                    title="Delete sprint"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {canManageSprint && (
+                    <button
+                      onClick={() => handleDelete(s)}
+                      className="p-2 rounded-lg text-ink-muted hover:text-rose-400 hover:bg-rose-500/10"
+                      title="Delete sprint"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
 

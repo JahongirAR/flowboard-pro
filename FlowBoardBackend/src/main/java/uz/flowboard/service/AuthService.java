@@ -2,6 +2,7 @@ package uz.flowboard.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import uz.flowboard.model.User;
@@ -32,6 +33,13 @@ public class AuthService {
     private long ttlSeconds;
 
     public record AuthClaims(String userId, String email, String role, long exp) {}
+
+    @PostConstruct
+    void validateJwtSecret() {
+        if (jwtSecret == null || jwtSecret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("JWT_SECRET must contain at least 32 bytes");
+        }
+    }
 
     public String hashPassword(String password) {
         try {

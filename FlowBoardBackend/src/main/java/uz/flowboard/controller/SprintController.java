@@ -8,12 +8,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import uz.flowboard.config.SecurityFilter;
 import uz.flowboard.exception.ApiException;
+import uz.flowboard.model.Project;
 import uz.flowboard.model.Sprint;
 import uz.flowboard.model.Task;
 import uz.flowboard.repository.ProjectRepository;
 import uz.flowboard.repository.SprintRepository;
 import uz.flowboard.repository.TaskRepository;
 import uz.flowboard.service.AuthService;
+import uz.flowboard.service.ResourceAuthorizationService;
 import uz.flowboard.service.TaskService;
 
 import java.time.Instant;
@@ -26,13 +28,16 @@ public class SprintController {
     private final ProjectRepository projectRepo;
     private final TaskRepository taskRepo;
     private final TaskService taskService;
+    private final ResourceAuthorizationService authorizationService;
 
     public SprintController(SprintRepository sprintRepo, ProjectRepository projectRepo,
-                            TaskRepository taskRepo, TaskService taskService) {
+                            TaskRepository taskRepo, TaskService taskService,
+                            ResourceAuthorizationService authorizationService) {
         this.sprintRepo = sprintRepo;
         this.projectRepo = projectRepo;
         this.taskRepo = taskRepo;
         this.taskService = taskService;
+        this.authorizationService = authorizationService;
     }
 
     public record CreateSprintReq(@NotBlank String projectId, @NotBlank String name,
@@ -95,6 +100,9 @@ public class SprintController {
         AuthService.AuthClaims claims = (AuthService.AuthClaims) req.getAttribute(SecurityFilter.ATTR_USER);
         Sprint s = sprintRepo.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Sprint not found"));
+        Project project = projectRepo.findById(s.getProjectId())
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Project not found"));
+        authorizationService.requireProjectManager(project, claims);
         String prevStatus = s.getStatus();
         if (body.status() != null && "active".equals(body.status())) {
             List<Sprint> others = sprintRepo.findByProjectIdAndStatus(s.getProjectId(), "active");
@@ -119,10 +127,13 @@ public class SprintController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, Object> delete(@PathVariable String id) {
-        if (!sprintRepo.existsById(id)) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "Sprint not found");
-        }
+    public Map<String, Object> delete(@PathVariable String id, HttpServletRequest req) {
+        AuthService.AuthClaims claims = (AuthService.AuthClaims) req.getAttribute(SecurityFilter.ATTR_USER);
+        Sprint sprint = sprintRepo.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Sprint not found"));
+        Project project = projectRepo.findById(sprint.getProjectId())
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Project not found"));
+        authorizationService.requireProjectManager(project, claims);
         List<Task> tasks = taskRepo.findBySprintId(id);
         for (Task t : tasks) t.setSprintId(null);
         taskRepo.saveAll(tasks);
