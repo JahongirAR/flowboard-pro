@@ -1,21 +1,19 @@
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-build/
+# Node / Frontend
+**/node_modules/
+FlowBoardFrontend/dist/
 *.tsbuildinfo
+
+# Java / Maven / Backend
+FlowBoardBackend/target/
+FlowBoardBackend/data/
+*.class
+*.jar
+*.war
 
 # Environment files
 .env
 .env.local
 .env.*.local
-
-# Local SQLite database
-server/data/*.db
-server/data/*.db-wal
-server/data/*.db-shm
-server/data/*.sqlite
 
 # Logs
 logs/
@@ -26,11 +24,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# WebStorm / JetBrains (keep shared run configurations, ignore local state)
-.idea/*
-!.idea/runConfigurations/
-!.idea/runConfigurations/*.xml
+# WebStorm / IntelliJ IDEA (keep project run configurations, ignore local state)
+**/.idea/*
+!**/.idea/runConfigurations/
+!**/.idea/runConfigurations/*.xml
 *.iml
-
-# Coverage
-coverage/
