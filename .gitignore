@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+server/data/*.sqlite
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WebStorm / JetBrains (keep shared run configurations, ignore local state)
+.idea/*
+!.idea/runConfigurations/
+!.idea/runConfigurations/*.xml
+*.iml
+
+# Coverage
+coverage/
